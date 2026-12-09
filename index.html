@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5EEE3">
+<title>Milk &amp; Barley App</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{--cream:#F5EEE3;--paper:#fff;--brown:#3B2A20;--mute:#7A6657;--line:#E3D8C8}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{display:flex;align-items:center;justify-content:center;padding:24px;background:var(--cream);color:var(--brown);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+  main{width:100%;max-width:440px;padding:56px 36px 44px;background:var(--paper);border:1px solid var(--line);text-align:center}
+  h1{margin:0;font:400 28px/1.2 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:.26em;text-transform:uppercase}
+  .rule{width:40px;height:1px;margin:24px auto;background:var(--brown);opacity:.5}
+  .tag{margin:0 0 10px;font:italic 400 20px/1.3 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+  #msg{margin:0 0 32px;color:var(--mute);font-size:15px}
+  .btn{display:block;margin-top:12px;padding:15px 20px;border:1px solid var(--brown);color:var(--brown);
+    text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.02em;transition:background .2s,color .2s}
+  .btn.primary,html.android #android{background:var(--brown);color:var(--paper)}
+  .btn:hover{background:var(--brown);color:var(--paper)}
+  .btn:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
+  html.ios #android,html.android #ios{display:none}
+  @media (max-width:420px){main{padding:44px 24px 32px}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Milk &amp; Barley</h1>
+  <div class="rule"></div>
+  <p class="tag">Fresh Never Overnight</p>
+  <p id="msg">Order ahead, earn points and unlock member deals in the app.</p>
+  <a id="ios" class="btn primary" href="https://apps.apple.com/my/app/milk-barley/id6770873946">Download on the App Store</a>
+  <a id="android" class="btn" href="https://play.google.com/store/apps/details?id=com.milkbarley.branding.app">Get it on Google Play</a>
+</main>
+<script>
+(function () {
+  var IOS = "https://apps.apple.com/my/app/milk-barley/id6770873946";
+  var ANDROID = "https://play.google.com/store/apps/details?id=com.milkbarley.branding.app";
+
+  function detect(ua, platform, touchPoints) {
+    if (/android/i.test(ua)) return "android";
+    if (/iphone|ipad|ipod/i.test(ua)) return "ios";
+    // iPadOS in desktop mode reports itself as a Mac, but has a touch screen
+    if (platform === "MacIntel" && touchPoints > 1) return "ios";
+    return "other";
+  }
+
+  var os = detect(navigator.userAgent || "", navigator.platform || "", navigator.maxTouchPoints || 0);
+  if (os === "other") return; // desktop: keep both buttons visible
+
+  document.documentElement.className = os;
+  document.getElementById("msg").textContent =
+    os === "ios" ? "Taking you to the App Store\u2026" : "Taking you to Google Play\u2026";
+  window.location.replace(os === "ios" ? IOS : ANDROID);
+})();
+</script>
+</body>
+</html>
