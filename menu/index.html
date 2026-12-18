@@ -98,7 +98,8 @@ function renderItems() {
   }
   $("productGrid").innerHTML = shown.map(item =>
     '<article class="card"><div class="product-image">' +
-      (item.image_url ? '<img loading="lazy" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '">' : '<div class="product-placeholder">M&B</div>') +\n      (item.is_new_arrival ? '<span class="new-arrival-badge">New Arrival</span>' : '') +
+      (item.image_url ? '<img loading="lazy" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '">' : '<div class="product-placeholder">M&B</div>') +
+      (item.is_new_arrival ? '<span class="new-arrival-badge">New Arrival</span>' : '') +
     '</div><div class="product-copy"><div class="product-meta"><span>' + escapeHtml(item.category) + '</span><span>Milk & Barley</span></div>' +
       '<h3 class="product-name">' + escapeHtml(item.name) + '</h3><p class="product-desc">' + escapeHtml(item.description || "") +
       '</p><div class="product-price">' + money(item.price) + '</div></div></article>'
