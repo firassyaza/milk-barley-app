@@ -17,6 +17,7 @@ create table if not exists public.menu_items (
   price numeric(10,2) not null check (price >= 0),
   description text not null default '',
   image_url text,
+  is_new_arrival boolean not null default false,
   available boolean not null default true,
   sort_order integer not null default 0,
   created_at timestamptz not null default now(),
